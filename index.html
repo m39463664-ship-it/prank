@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Загрузка...</title>
+<style>
+  body { background:#0b0f19; color:#c9d1d9; font-family:Consolas,monospace;
+         margin:0; padding:40px; }
+  .box { max-width:720px; margin:0 auto; border:1px solid #30363d;
+         padding:24px; background:#0d1117; }
+  .line { white-space:pre-wrap; line-height:1.5; }
+  .red { color:#f85149; }
+  .green { color:#3fb950; }
+  .bar { height:16px; background:#21262d; margin:12px 0; }
+  .bar > div { height:100%; width:0; background:#3fb950;
+               transition:width 0.4s linear; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div id="stage1" class="line">
+<span class="red">[!] Обнаружена подозрительная активность</span>
+Сканирование: <span id="pct">0%</span>
+<div class="bar"><div id="fill"></div></div>
+  </div>
+  <div id="stage2" class="hidden line">
+<span class="red">[!] Загрузка файла: not_a_virus.exe</span>
+<span class="green">[+] Готово</span>
+  </div>
+  <div id="stage3" class="hidden line">
+<span class="green">[+] ШУТКА.</span>
+Ничего не загружено, ничего не украдено.
+Можешь выдохнуть и написать мне.
+  </div>
+</div>
+<script>
+let p = 0;
+const fill = document.getElementById('fill');
+const pct  = document.getElementById('pct');
+const t = setInterval(() => {
+  p += Math.floor(Math.random() * 17) + 3;
+  if (p > 100) p = 100;
+  fill.style.width = p + '%';
+  pct.textContent = p + '%';
+  if (p === 100) {
+    clearInterval(t);
+    document.getElementById('stage1').classList.add('hidden');
+    document.getElementById('stage2').classList.remove('hidden');
+    setTimeout(() => {
+      document.getElementById('stage2').classList.add('hidden');
+      document.getElementById('stage3').classList.remove('hidden');
+    }, 1500);
+  }
+}, 350);
+</script>
+</body>
+</html>
